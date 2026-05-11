@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A08 Security Lab</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">OWASP A08</span>
+      <span class="brand-name">Security Lab — Software &amp; Data Integrity Failures</span>
+    </div>
+    <div class="topbar-right">
+      <span class="current-bug-label" id="current-bug-label"></span>
+      <button class="btn-home" id="btn-home">← Menu</button>
+    </div>
+  </header>
+
+  <div class="content-area">
+
+    <!-- Home Screen -->
+    <div id="home-screen" class="home-screen">
+      <div class="home-header">
+        <div class="home-owasp">OWASP A08:2025</div>
+        <div class="home-title">Software &amp; Data Integrity Failures</div>
+        <div class="home-sub">Pilih skenario serangan untuk mulai simulasi interaktif</div>
+      </div>
+
+      <div class="home-flow">
+        <span class="flow-step analyst">🔍 Analyst</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step attacker">☠ Attacker</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step defender">🛡 Defender</span>
+      </div>
+
+      <div class="home-cards">
+        <div class="home-card" data-bug="0">
+          <div class="card-icon">📦</div>
+          <div class="card-num">Bug 01</div>
+          <div class="card-name">Malicious Dependency</div>
+          <div class="card-tag">Typosquatting</div>
+          <div class="card-desc">Paket PyPI palsu dengan nama mirip mengeksekusi payload tersembunyi dan mencuri credentials.</div>
+          <div class="card-meta">
+            <span class="card-cwe">CWE-829</span>
+          </div>
+          <button class="card-btn">Mulai Simulasi →</button>
+        </div>
+        <div class="home-card" data-bug="1">
+          <div class="card-icon">🔄</div>
+          <div class="card-num">Bug 02</div>
+          <div class="card-name">Unsigned Update</div>
+          <div class="card-tag">MITM Attack</div>
+          <div class="card-desc">Auto-update tanpa verifikasi hash — attacker intersep dan ganti dengan malicious payload.</div>
+          <div class="card-meta">
+            <span class="card-cwe">CWE-494</span>
+          </div>
+          <button class="card-btn">Mulai Simulasi →</button>
+        </div>
+        <div class="home-card" data-bug="2">
+          <div class="card-icon">⚙️</div>
+          <div class="card-num">Bug 03</div>
+          <div class="card-name">CI/CD Tampering</div>
+          <div class="card-tag">Floating Tags</div>
+          <div class="card-desc">GitHub Actions dengan floating tag memungkinkan attacker inject kode ke seluruh pipeline.</div>
+          <div class="card-meta">
+            <span class="card-cwe">CWE-426</span>
+          </div>
+          <button class="card-btn">Mulai Simulasi →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase Shell -->
+    <div id="phase-shell" class="phase-shell">
+      <div class="stepper" id="stepper"></div>
+      <div class="phase-banner" id="phase-banner"></div>
+      <div class="phase-content" id="phase-content"></div>
+      <div class="phase-footer">
+        <button class="btn-reveal hidden" id="btn-reveal">🔍 Reveal Bugs</button>
+        <div class="nav-btns">
+          <button class="btn-prev" id="btn-prev" disabled>◀ Prev</button>
+          <button class="btn-next" id="btn-next">Next ▶</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
